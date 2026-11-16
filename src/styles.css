@@ -1,0 +1,250 @@
+/* ==========================================================================
+   NginapYuk — Beranda
+   Token desain mengikuti wireframe Figma (Tugas 1):
+   skala spasi 8/16/24/32/48, tombol & isian setinggi 48px radius 12,
+   header 56px, tab bar 64px, target ketuk minimal 24px.
+   ========================================================================== */
+
+:root {
+  /* Warna */
+  --color-ink: #1f1f1f;
+  --color-text-secondary: #6e6e6e;
+  --color-border: #d2d2d2;
+  --color-surface: #ffffff;
+  --color-placeholder: #e2e2e2;
+  --color-accent: #1f1f1f;
+  --color-error: #b3261e;
+
+  /* Spasi */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+
+  /* Ukuran */
+  --radius: 12px;
+  --control-height: 48px;
+  --header-height: 56px;
+  --tabbar-height: 64px;
+  --content-width: 480px;
+
+  /* Tipografi */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+  background: #f3f3f3;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+
+/* Teks khusus pembaca layar */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* ----- Kerangka halaman ------------------------------------------------- */
+.app {
+  max-width: var(--content-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.main { padding-bottom: calc(var(--tabbar-height) + var(--space-2)); }
+
+/* ----- Header ----------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--space-2);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.header__logo { font-size: 20px; font-weight: 700; color: inherit; text-decoration: none; }
+.header__saved { font-size: 14px; color: var(--color-text-secondary); }
+.header__saved-count { font-weight: 700; color: var(--color-ink); }
+
+/* ----- Form pencarian --------------------------------------------------- */
+.search { padding: var(--space-2) var(--space-2) var(--space-1); }
+.search__title { font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: var(--space-1); }
+.search__form { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.input[aria-invalid="true"] { border-color: var(--color-error); }
+.field__error { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--color-error); }
+
+.btn {
+  height: var(--control-height);
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn--primary { background: var(--color-accent); color: #fff; }
+.btn--primary:hover { background: #000; }
+
+/* ----- Chip kategori ---------------------------------------------------- */
+.chips {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  overflow-x: auto;
+}
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip--active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+/* ----- Daftar & kartu rekomendasi -------------------------------------- */
+.places { padding: var(--space-2); }
+.places__title { font-size: 18px; line-height: 24px; font-weight: 600; margin-bottom: var(--space-2); }
+.places__list { display: flex; flex-direction: column; gap: var(--space-2); }
+.places__empty { color: var(--color-text-secondary); }
+
+.card {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.card__photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-placeholder);
+  border-radius: 8px;
+}
+.card__body { flex: 1; min-width: 0; }
+.card__name { font-size: 16px; font-weight: 600; }
+.card__category { color: var(--color-text-secondary); }
+.card__host { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); margin-bottom: 4px; }
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  font-size: 12px;
+  line-height: 22px;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+.card__save {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.card__save:hover { background: #f0f0f0; }
+
+/* ----- Tab bar ---------------------------------------------------------- */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--content-width);
+  height: var(--tabbar-height);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+.tabbar nav, .tabbar__list { height: 100%; }
+.tabbar__list { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabbar__list li { height: 100%; }
+.tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.tabbar__icon { font-size: 22px; line-height: 24px; }
+.tabbar__label { font-size: 12px; line-height: 16px; }
+.tabbar__item--active { color: var(--color-ink); font-weight: 700; }
+
+/* ----- Toast ------------------------------------------------------------ */
+.toast-region {
+  position: fixed;
+  bottom: calc(var(--tabbar-height) + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast {
+  padding: var(--space-1) var(--space-2);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--color-ink);
+  border-radius: 999px;
+}
+
+.placeholder { padding: var(--space-3) var(--space-2); color: var(--color-text-secondary); }
+
+/* ----- Desktop: kolom konten tetap di tengah ---------------------------- */
+@media (min-width: 768px) {
+  .app { box-shadow: 0 0 0 1px var(--color-border); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip, .btn, .card__save { transition: background-color 0.15s ease; }
+}
