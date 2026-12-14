@@ -2,7 +2,7 @@
    NginapYuk — Beranda
    Token desain mengikuti wireframe Figma (Tugas 1):
    skala spasi 8/16/24/32/48, tombol & isian setinggi 48px radius 12,
-   header 56px, tab bar 64px, target ketuk minimal 24px.
+   header 56px, tab bar 64px, target sentuh minimal 44px (PT M10).
    ========================================================================== */
 
 :root {
@@ -28,6 +28,7 @@
   --header-height: 56px;
   --tabbar-height: 64px;
   --content-width: 480px;
+  --touch-target: 44px;
 
   /* Tipografi */
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -49,6 +50,9 @@ body {
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 button, input { font: inherit; color: inherit; }
+
+/* PT M10: media tidak boleh melebihi wadahnya */
+img, picture, video, svg { display: block; max-width: 100%; height: auto; }
 
 /* Teks khusus pembaca layar */
 .sr-only {
@@ -81,14 +85,24 @@ button, input { font: inherit; color: inherit; }
   z-index: 10;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  height: var(--header-height);
+  column-gap: var(--space-2);
+  min-height: var(--header-height); /* PT M10: dulu height tetap, teks yang terbungkus meluap */
   padding: 0 var(--space-2);
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
-.header__logo { font-size: 20px; font-weight: 700; color: inherit; text-decoration: none; }
-.header__saved { font-size: 14px; color: var(--color-text-secondary); }
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.header__saved { font-size: 14px; color: var(--color-text-secondary); white-space: nowrap; }
 .header__saved-count { font-weight: 700; color: var(--color-ink); }
 
 /* ----- Form pencarian --------------------------------------------------- */
@@ -126,7 +140,7 @@ button, input { font: inherit; color: inherit; }
 }
 .chip {
   flex: none;
-  min-height: 40px;
+  min-height: var(--touch-target);
   padding: 0 var(--space-2);
   font-size: 14px;
   font-weight: 500;
@@ -140,7 +154,11 @@ button, input { font: inherit; color: inherit; }
 /* ----- Daftar & kartu rekomendasi -------------------------------------- */
 .places { padding: var(--space-2); }
 .places__title { font-size: 18px; line-height: 24px; font-weight: 600; margin-bottom: var(--space-2); }
-.places__list { display: flex; flex-direction: column; gap: var(--space-2); }
+.places__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-2);
+}
 .places__empty { color: var(--color-text-secondary); }
 
 .card {
@@ -155,14 +173,16 @@ button, input { font: inherit; color: inherit; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 96px;
-  height: 96px;
+  width: clamp(64px, 25vw, 96px); /* PT M10: dulu 96px tetap */
+  aspect-ratio: 1;
+  overflow: hidden;
   font-size: 12px;
   color: var(--color-text-secondary);
   background: var(--color-placeholder);
   border-radius: 8px;
 }
-.card__body { flex: 1; min-width: 0; }
+.card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.card__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .card__name { font-size: 16px; font-weight: 600; }
 .card__category { color: var(--color-text-secondary); }
 .card__host { font-size: 12px; line-height: 16px; color: var(--color-text-secondary); margin-bottom: 4px; }
@@ -170,6 +190,7 @@ button, input { font: inherit; color: inherit; }
 .badge {
   display: inline-block;
   padding: 0 var(--space-1);
+  max-width: 100%;
   font-size: 12px;
   line-height: 22px;
   border: 1px solid var(--color-ink);
@@ -180,8 +201,8 @@ button, input { font: inherit; color: inherit; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   background: none;
   border: 0;
   border-radius: var(--radius);
@@ -225,8 +246,10 @@ button, input { font: inherit; color: inherit; }
 .toast-region {
   position: fixed;
   bottom: calc(var(--tabbar-height) + var(--space-2));
-  left: 50%;
-  transform: translateX(-50%);
+  left: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  justify-content: center;
   pointer-events: none;
 }
 .toast {
@@ -236,13 +259,30 @@ button, input { font: inherit; color: inherit; }
   color: #fff;
   background: var(--color-ink);
   border-radius: 999px;
+  max-width: 100%;
+  text-align: center;
 }
 
 .placeholder { padding: var(--space-3) var(--space-2); color: var(--color-text-secondary); }
 
-/* ----- Desktop: kolom konten tetap di tengah ---------------------------- */
+/* ----- Layar sangat sempit (360px + zoom 200% ≈ 180px) ------------------ */
+@media (max-width: 320px) {
+  .card { flex-wrap: wrap; }
+  .card__photo { width: 100%; aspect-ratio: 16 / 9; }
+}
+
+/* ----- Tablet & desktop: kolom konten melebar --------------------------- */
 @media (min-width: 768px) {
+  :root { --content-width: 720px; }
   .app { box-shadow: 0 0 0 1px var(--color-border); }
+}
+
+@media (min-width: 1024px) {
+  :root { --content-width: 1040px; }
+  .search { padding: var(--space-3) var(--space-3) var(--space-1); }
+  .search__form { display: grid; grid-template-columns: 2fr 1fr auto; align-items: start; }
+  .search__form .btn { padding: 0 var(--space-4); }
+  .chips, .places { padding-left: var(--space-3); padding-right: var(--space-3); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
