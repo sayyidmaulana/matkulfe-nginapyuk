@@ -1,16 +1,16 @@
-import type { CategoryFilter } from "../types";
+import type { RoomFilter } from "../types";
 
-const OPTIONS: CategoryFilter[] = ["Semua", "Kuliner", "Wisata", "Belanja"];
+const OPTIONS: RoomFilter[] = ["Semua", "Kamar pribadi", "Rumah utuh", "Kamar bersama"];
 
 interface CategoryChipsProps {
-  active: CategoryFilter;
-  onChange: (value: CategoryFilter) => void;
+  active: RoomFilter;
+  onChange: (value: RoomFilter) => void;
 }
 
-/** Komponen 3: Chip filter kategori — hanya satu chip aktif (aria-pressed). */
+/** Chip filter jenis hunian — hanya satu chip aktif (aria-pressed). */
 export default function CategoryChips({ active, onChange }: CategoryChipsProps) {
   return (
-    <div className="chips" role="group" aria-label="Filter kategori">
+    <div className="chips" role="group" aria-label="Filter jenis hunian">
       {OPTIONS.map((option) => (
         <button
           key={option}

@@ -1,3 +1,4 @@
+import { formatRating, formatRupiah } from "../format";
 import type { Place } from "../types";
 
 interface PlaceCardProps {
@@ -6,16 +7,19 @@ interface PlaceCardProps {
   onToggleSave: (place: Place) => void;
 }
 
-/** Komponen 4: Kartu rekomendasi — dengan tombol simpan (toggle) dan lencana terverifikasi. */
+/** Kartu rumah warga: harga, tuan rumah, rating, jarak, dan tombol simpan (toggle). */
 export default function PlaceCard({ place, saved, onToggleSave }: PlaceCardProps) {
   return (
     <li className="card">
-      <div className="card__photo" role="img" aria-label={`Foto ${place.name}`}>Foto</div>
+      <div className="card__photo" role="img" aria-label={`Foto ${place.title}`}>Foto</div>
 
       <div className="card__body">
-        <h3 className="card__name">{place.name}</h3>
-        <p className="card__category">{place.category} · {place.city}</p>
-        <p className="card__host">Oleh {place.host}, warga lokal</p>
+        <h3 className="card__name">{place.title}</h3>
+        <p className="card__category">{place.roomType} · {place.city}</p>
+        <p className="card__host">
+          Tuan rumah {place.name} · {formatRating(place.rating)} ({place.reviewCount} ulasan) · ±{place.distanceKm} km
+        </p>
+        <p className="card__price">{formatRupiah(place.pricePerNight)} / malam</p>
         {place.verified && <span className="badge">✔ Terverifikasi</span>}
       </div>
 
@@ -23,7 +27,7 @@ export default function PlaceCard({ place, saved, onToggleSave }: PlaceCardProps
         type="button"
         className={`card__save${saved ? " card__save--on" : ""}`}
         aria-pressed={saved}
-        aria-label={saved ? `Hapus ${place.name} dari tersimpan` : `Simpan ${place.name}`}
+        aria-label={saved ? `Hapus ${place.title} dari tersimpan` : `Simpan ${place.title}`}
         onClick={() => onToggleSave(place)}
       >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
