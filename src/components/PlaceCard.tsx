@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { formatRating, formatRupiah } from "../format";
+import { photoUrl } from "../photos";
 import type { Place } from "../types";
 
 interface PlaceCardProps {
@@ -9,9 +11,24 @@ interface PlaceCardProps {
 
 /** Kartu rumah warga: harga, tuan rumah, rating, jarak, dan tombol simpan (toggle). */
 export default function PlaceCard({ place, saved, onToggleSave }: PlaceCardProps) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
   return (
     <li className="card">
-      <div className="card__photo" role="img" aria-label={`Foto ${place.title}`}>Foto</div>
+      <div className="card__photo">
+        {photoFailed ? (
+          "Foto"
+        ) : (
+          <img
+            src={photoUrl(place)}
+            alt={`Ilustrasi ${place.title}`}
+            width={400}
+            height={400}
+            loading="lazy"
+            onError={() => setPhotoFailed(true)}
+          />
+        )}
+      </div>
 
       <div className="card__body">
         <h3 className="card__name">{place.title}</h3>
